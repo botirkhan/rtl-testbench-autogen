@@ -1,0 +1,64 @@
+#### rtlverify stage: compile
+#### command: /opt/Xilinx/2026.1\Vivado\bin\xvlog --sv /work/rtl-testbench-autogen/examples/rtl/uart_tx.sv /work/uart_tx/tb_uart_tx.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/work/rtl-testbench-autogen/examples/rtl/uart_tx.sv" into library work
+INFO: [VRFC 10-311] analyzing module uart_tx
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/work/uart_tx/tb_uart_tx.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_uart_tx
+
+#### rtlverify stage: elaborate
+#### command: /opt/Xilinx/2026.1\Vivado\bin\xelab tb_uart_tx -s tb_uart_tx_snap -timescale 1ns/1ps
+Vivado Simulator v2026.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /opt/Xilinx/2026.1/Vivado/bin/unwrapped/win64.o/xelab.exe tb_uart_tx -s tb_uart_tx_snap -timescale 1ns/1ps 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.uart_tx(CLKS_PER_BIT=4)
+Compiling module work.tb_uart_tx
+Built simulation snapshot tb_uart_tx_snap
+
+#### rtlverify stage: simulate
+#### command: /opt/Xilinx/2026.1\Vivado\bin\xsim tb_uart_tx_snap -R -testplusarg seed=1
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Sat Nov 14 21:53:51 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_uart_tx_snap/xsim_script.tcl
+# xsim {tb_uart_tx_snap} -testplusarg seed=1 -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+[INFO] bench=tb_uart_tx dut=uart_tx seed=1
+[TEST] start name=idle_line t=30000
+[TEST] end name=idle_line errors=0 t=230000
+[TEST] start name=single_byte t=230000
+[TEST] end name=single_byte errors=0 t=690000
+[TEST] start name=edge_bytes t=690000
+[TEST] end name=edge_bytes errors=0 t=1980000
+[TEST] start name=back_to_back t=1980000
+[TEST] end name=back_to_back errors=0 t=4040000
+[TEST] start name=start_while_busy t=4040000
+[TEST] end name=start_while_busy errors=0 t=34040000
+[TEST] start name=reset_during_frame t=34040000
+[TEST] end name=reset_during_frame errors=0 t=34770000
+[CHECK] signal=tx kind=equal checks=3475 errors=0
+[CHECK] signal=busy kind=equal checks=3475 errors=0
+[CHECK] signal=done kind=equal checks=3475 errors=0
+[COVER] name=frame_done hits=70
+[COVER] name=start_accepted hits=71
+[COVER] name=start_while_busy hits=441
+[COVER] name=line_low hits=1440
+[SUMMARY] dut=uart_tx checks=10425 errors=0 cycles=3478 seed=1
+*** TEST PASSED ***
+$finish called at time : 34780 ns : File "/work/uart_tx/tb_uart_tx.sv" Line 275
+exit
+INFO: [Common 17-206] Exiting xsim at Sat Nov 14 21:53:54 2026...

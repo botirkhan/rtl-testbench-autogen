@@ -107,10 +107,16 @@ _XSIM_RUNTIME = re.compile(r"^(?P<sev>Error|Fatal|Warning):\s+(?P<text>.+)$")
 _ASSERT_TIME = re.compile(r"^Time:\s+(\S+\s*\w*)")
 
 
+def _basename(path: str) -> str:
+    """File name from a Windows or POSIX path, whatever OS this runs on."""
+    return re.split(r"[\\/]", path)[-1] if path else ""
+
+
 def normalise(text: str) -> str:
     """Strip volatile tokens so equivalent messages compare equal."""
     t = text
-    t = re.sub(r"[A-Za-z]:[\\/][^\s'\"\]]+|/(?:[\w.-]+/)+[\w.-]+", lambda m: Path(m.group(0)).name, t)
+    t = re.sub(r"[A-Za-z]:[\\/][^\s'\"\]]+|/(?:[\w.-]+/)+[\w.-]+",
+               lambda m: _basename(m.group(0)), t)
     t = re.sub(r"\b0x[0-9a-fA-F]+\b", "<HEX>", t)
     t = re.sub(r"\b\d+'[sS]?[bodhBODH][0-9a-fA-FxXzZ_]+", "<LIT>", t)
     t = re.sub(r"\b\d+(\.\d+)?\s*(fs|ps|ns|us|ms|s)\b", "<TIME>", t)
@@ -193,12 +199,13 @@ def parse_sim_log(text: str) -> SimLogResult:
             if sev == "ERROR":
                 cat = stage if stage in ("compile", "elaborate") else "runtime"
                 sigs.add(cat, f"[{msg.code}] {normalise(msg.text)}",
-                         first={"file": Path(msg.file).name if msg.file else "", "line": msg.line,
+                         first={"file": _basename(msg.file), "line": msg.line,
                                 "text": msg.text})
             continue
         if m := _ICARUS_MSG.match(line):
             sev = m["sev"].lower()
-            severity = "WARNING" if sev == "warning" else "ERROR"
+            # "sorry:" marks a construct Icarus supports only partially; not fatal
+            severity = "WARNING" if sev in ("warning", "sorry") else "ERROR"
             text_ = m["text"].strip() or sev
             msg = ToolMessage(severity, "", text_ if sev != "syntax error" else "syntax error",
                               m["file"], int(m["line"]))
@@ -206,7 +213,7 @@ def parse_sim_log(text: str) -> SimLogResult:
             if severity == "ERROR":
                 sigs.add(stage if stage in ("compile", "elaborate") else "runtime",
                          f"{normalise(msg.text)}",
-                         first={"file": Path(msg.file).name, "line": msg.line, "text": msg.text})
+                         first={"file": _basename(msg.file), "line": msg.line, "text": msg.text})
             continue
         if m := _XSIM_RUNTIME.match(line):
             sev = m["sev"].upper()

@@ -1,0 +1,8 @@
+#### rtlverify stage: compile
+#### command: /opt/Xilinx/2026.1\Vivado\bin\xvlog --sv /work/rtl-testbench-autogen/examples/rtl/uart_tx.sv /work/badrun/uart_tx/tb_uart_tx.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/work/rtl-testbench-autogen/examples/rtl/uart_tx.sv" into library work
+INFO: [VRFC 10-311] analyzing module uart_tx
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/work/badrun/uart_tx/tb_uart_tx.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_uart_tx
+ERROR: [VRFC 10-2989] 'm_tik' is not declared [/work/badrun/uart_tx/tb_uart_tx.sv:103]
+ERROR: [VRFC 10-8530] module 'tb_uart_tx' is ignored due to previous errors [/work/badrun/uart_tx/tb_uart_tx.sv:11]

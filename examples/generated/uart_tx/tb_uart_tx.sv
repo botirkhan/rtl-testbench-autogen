@@ -43,7 +43,7 @@ module tb_uart_tx;
   int unsigned cycle    = 0;
   int unsigned test_err = 0;
   int unsigned seed     = 1;
-  int unsigned seed_tmp;
+  int unsigned seed_state, seed_tmp;
   bit          checks_on = 1'b0;
   string       cur_test  = "reset";
   int unsigned chk0_n = 0, chk0_err = 0;  // equal:tx
@@ -162,7 +162,8 @@ module tb_uart_tx;
   // ---- stimulus
   initial begin
     if (!$value$plusargs("seed=%d", seed)) seed = 1;
-    seed_tmp = $urandom(seed);  // seed this thread's RNG
+    seed_state = seed;  // $urandom(var) may update its argument (Icarus)
+    seed_tmp = $urandom(seed_state);  // seed this thread's RNG
     $display("[INFO] bench=tb_uart_tx dut=uart_tx seed=%0d", seed);
     rst = 1'b1;
     tx_start = '0;

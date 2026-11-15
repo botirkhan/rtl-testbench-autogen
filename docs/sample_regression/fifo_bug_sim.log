@@ -3,7 +3,7 @@
   **** SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
   **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
   **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
-  **** Start of session at: Sat Nov 14 22:01:23 2026
+  **** Start of session at: Sat Nov 14 22:08:06 2026
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 
@@ -67,6 +67,6 @@ run -all
 [COVER] name=rw_when_full hits=238
 [SUMMARY] dut=sync_fifo checks=24664 errors=5973 cycles=6170 seed=1
 *** TEST FAILED ***
-$finish called at time : 61700 ns : File "build/regression/sync_fifo_full_off_by_one/tb_sync_fifo.sv" Line 328
+$finish called at time : 61700 ns : File "build/regression/sync_fifo_full_off_by_one/tb_sync_fifo.sv" Line 329
 exit
-INFO: [Common 17-206] Exiting xsim at Sat Nov 14 22:01:26 2026...
+INFO: [Common 17-206] Exiting xsim at Sat Nov 14 22:08:09 2026...

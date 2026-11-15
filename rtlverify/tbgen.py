@@ -105,7 +105,7 @@ def generate_testbench(spec: TestSpec, iface: ModuleInterface, validate: bool = 
     w("  int unsigned cycle    = 0;")
     w("  int unsigned test_err = 0;")
     w("  int unsigned seed     = 1;")
-    w("  int unsigned seed_tmp;")
+    w("  int unsigned seed_state, seed_tmp;")
     w("  bit          checks_on = 1'b0;")
     w('  string       cur_test  = "reset";')
     for i, c in enumerate(spec.checks):
@@ -187,7 +187,8 @@ def generate_testbench(spec: TestSpec, iface: ModuleInterface, validate: bool = 
     w("  // ---- stimulus")
     w("  initial begin")
     w('    if (!$value$plusargs("seed=%d", seed)) seed = 1;')
-    w("    seed_tmp = $urandom(seed);  // seed this thread's RNG")
+    w("    seed_state = seed;  // $urandom(var) may update its argument (Icarus)")
+    w("    seed_tmp = $urandom(seed_state);  // seed this thread's RNG")
     w(f'    $display("[INFO] bench={tb} dut={iface.name} seed=%0d", seed);')
     driven = [p for p in iface.inputs if p.name != clk]
     for p in driven:

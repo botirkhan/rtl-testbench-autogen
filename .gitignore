@@ -7,15 +7,15 @@ venv/
 build/
 dist/
 
-# Vivado / xsim
+# Vivado / xsim run artefacts (repo root only; tests/data keeps captured logs)
 xsim.dir/
 .Xil/
-*.jou
-*.pb
-*.wdb
-webtalk*
-vivado*.log
-vivado*.str
-xelab.*
-xvlog.*
-xsim*.log
+/*.jou
+/*.pb
+/*.wdb
+/webtalk*
+/vivado*.log
+/vivado*.str
+/xelab.*
+/xvlog.*
+/xsim*.log

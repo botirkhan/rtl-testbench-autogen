@@ -35,7 +35,7 @@ module tb_alu;
   int unsigned cycle    = 0;
   int unsigned test_err = 0;
   int unsigned seed     = 1;
-  int unsigned seed_tmp;
+  int unsigned seed_state, seed_tmp;
   bit          checks_on = 1'b0;
   string       cur_test  = "reset";
   int unsigned chk0_n = 0, chk0_err = 0;  // equal:y
@@ -148,7 +148,8 @@ module tb_alu;
   // ---- stimulus
   initial begin
     if (!$value$plusargs("seed=%d", seed)) seed = 1;
-    seed_tmp = $urandom(seed);  // seed this thread's RNG
+    seed_state = seed;  // $urandom(var) may update its argument (Icarus)
+    seed_tmp = $urandom(seed_state);  // seed this thread's RNG
     $display("[INFO] bench=tb_alu dut=alu seed=%0d", seed);
     op = '0;
     a = '0;

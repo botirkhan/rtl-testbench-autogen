@@ -1,0 +1,98 @@
+#### rtlverify stage: compile
+#### command: /opt/Xilinx/2026.1\Vivado\bin\xvlog --sv /work/rtl-testbench-autogen/examples/rtl/bugs/sync_fifo_full_off_by_one.sv /work/sync_fifo_full_off_by_one/tb_sync_fifo.sv
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/work/rtl-testbench-autogen/examples/rtl/bugs/sync_fifo_full_off_by_one.sv" into library work
+INFO: [VRFC 10-311] analyzing module sync_fifo
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/work/sync_fifo_full_off_by_one/tb_sync_fifo.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_sync_fifo
+
+#### rtlverify stage: elaborate
+#### command: /opt/Xilinx/2026.1\Vivado\bin\xelab tb_sync_fifo -s tb_sync_fifo_snap -timescale 1ns/1ps
+Vivado Simulator v2026.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /opt/Xilinx/2026.1/Vivado/bin/unwrapped/win64.o/xelab.exe tb_sync_fifo -s tb_sync_fifo_snap -timescale 1ns/1ps 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.sync_fifo_default
+Compiling module work.tb_sync_fifo
+Built simulation snapshot tb_sync_fifo_snap
+
+#### rtlverify stage: simulate
+#### command: /opt/Xilinx/2026.1\Vivado\bin\xsim tb_sync_fifo_snap -R -testplusarg seed=1
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Sat Nov 14 21:54:13 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_sync_fifo_snap/xsim_script.tcl
+# xsim {tb_sync_fifo_snap} -testplusarg seed=1 -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+[INFO] bench=tb_sync_fifo dut=sync_fifo seed=1
+[TEST] start name=reset_state t=40000
+[TEST] end name=reset_state errors=0 t=70000
+[TEST] start name=fill_to_full t=70000
+[FAIL] t=230000 cycle=23 test=fill_to_full signal=full kind=equal expected=0x0 actual=0x1
+[FAIL] t=240000 cycle=24 test=fill_to_full signal=count kind=equal expected=0x10 actual=0xf
+[FAIL] t=250000 cycle=25 test=fill_to_full signal=count kind=equal expected=0x10 actual=0xf
+[FAIL] t=260000 cycle=26 test=fill_to_full signal=count kind=equal expected=0x10 actual=0xf
+[FAIL] t=270000 cycle=27 test=fill_to_full signal=count kind=equal expected=0x10 actual=0xf
+[TEST] end name=fill_to_full errors=5 t=270000
+[TEST] start name=drain_to_empty t=270000
+[FAIL] t=280000 cycle=28 test=drain_to_empty signal=count kind=equal expected=0x10 actual=0xf
+[FAIL] t=290000 cycle=29 test=drain_to_empty signal=count kind=equal expected=0xf actual=0xe
+[FAIL] t=300000 cycle=30 test=drain_to_empty signal=count kind=equal expected=0xe actual=0xd
+[FAIL] t=310000 cycle=31 test=drain_to_empty signal=count kind=equal expected=0xd actual=0xc
+[FAIL] t=320000 cycle=32 test=drain_to_empty signal=count kind=equal expected=0xc actual=0xb
+[FAIL] t=330000 cycle=33 test=drain_to_empty signal=count kind=equal expected=0xb actual=0xa
+[FAIL] t=430000 cycle=43 test=drain_to_empty signal=empty kind=equal expected=0x0 actual=0x1
+[FAIL] t=440000 cycle=44 test=drain_to_empty signal=rd_data kind=equal expected=0x21 actual=0x4a
+[FAIL] t=450000 cycle=45 test=drain_to_empty signal=rd_data kind=equal expected=0x21 actual=0x4a
+[FAIL] t=460000 cycle=46 test=drain_to_empty signal=rd_data kind=equal expected=0x21 actual=0x4a
+[FAIL] t=470000 cycle=47 test=drain_to_empty signal=rd_data kind=equal expected=0x21 actual=0x4a
+[TEST] end name=drain_to_empty errors=21 t=470000
+[TEST] start name=simultaneous_rw t=470000
+[FAIL] t=480000 cycle=48 test=simultaneous_rw signal=rd_data kind=equal expected=0x21 actual=0x4a
+[FAIL] t=490000 cycle=49 test=simultaneous_rw signal=rd_data kind=equal expected=0x21 actual=0x4a
+[FAIL] t=500000 cycle=50 test=simultaneous_rw signal=rd_data kind=equal expected=0x21 actual=0x4a
+[FAIL] t=510000 cycle=51 test=simultaneous_rw signal=rd_data kind=equal expected=0x21 actual=0x4a
+[FAIL] t=520000 cycle=52 test=simultaneous_rw signal=rd_data kind=equal expected=0x21 actual=0x4a
+[FAIL] t=530000 cycle=53 test=simultaneous_rw signal=rd_data kind=equal expected=0x21 actual=0x4a
+[FAIL] t=1130000 cycle=113 test=simultaneous_rw signal=full kind=equal expected=0x0 actual=0x1
+[FAIL] t=1350000 cycle=135 test=simultaneous_rw signal=empty kind=equal expected=0x0 actual=0x1
+[TEST] end name=simultaneous_rw errors=37 t=1470000
+[TEST] start name=random_fill_bias t=1470000
+[FAIL] t=1940000 cycle=194 test=random_fill_bias signal=full kind=equal expected=0x0 actual=0x1
+[FAIL] t=1960000 cycle=196 test=random_fill_bias signal=full kind=equal expected=0x0 actual=0x1
+[FAIL] t=2320000 cycle=232 test=random_fill_bias signal=full kind=equal expected=0x0 actual=0x1
+[FAIL] t=2330000 cycle=233 test=random_fill_bias signal=full kind=equal expected=0x0 actual=0x1
+[TEST] end name=random_fill_bias errors=5797 t=31470000
+[TEST] start name=random_drain_bias t=31470000
+[FAIL] t=32030000 cycle=3203 test=random_drain_bias signal=empty kind=equal expected=0x0 actual=0x1
+[TEST] end name=random_drain_bias errors=113 t=61470000
+[TEST] start name=reset_mid_traffic t=61470000
+[TEST] end name=reset_mid_traffic errors=0 t=61690000
+[CHECK] signal=rd_data kind=equal checks=6166 errors=2952
+[CHECK] signal=full kind=equal checks=6166 errors=6
+[CHECK] signal=empty kind=equal checks=6166 errors=3
+[CHECK] signal=count kind=equal checks=6166 errors=3012
+[COVER] name=full hits=987
+[COVER] name=empty hits=1022
+[COVER] name=write_when_full hits=595
+[COVER] name=read_when_empty hits=619
+[COVER] name=rw_same_cycle hits=1038
+[COVER] name=rw_when_full hits=238
+[SUMMARY] dut=sync_fifo checks=24664 errors=5973 cycles=6170 seed=1
+*** TEST FAILED ***
+$finish called at time : 61700 ns : File "/work/sync_fifo_full_off_by_one/tb_sync_fifo.sv" Line 328
+exit
+INFO: [Common 17-206] Exiting xsim at Sat Nov 14 21:54:15 2026...

@@ -45,10 +45,11 @@ def test_icarus_messages():
         "build/tb_alu.sv:57: error: Unable to bind wire/reg/memory `exp_q' in `tb_alu'\n"
         "build/tb_alu.sv:12: syntax error\n"
         "rtl/alu.sv:3: warning: implicit definition of wire 'x'.\n"
+        "rtl/alu.sv:24: sorry: constant selects in always_* processes are not currently supported\n"
     )
     r = parse_sim_log(log)
     assert r.status == "ERROR" and r.failed_stage == "compile"
-    assert [m.severity for m in r.messages] == ["ERROR", "ERROR", "WARNING"]
+    assert [m.severity for m in r.messages] == ["ERROR", "ERROR", "WARNING", "WARNING"]
     assert r.messages[0].line == 57
     assert {s.category for s in r.signatures} == {"compile"}
 

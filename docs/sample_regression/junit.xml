@@ -1,17 +1,17 @@
 <?xml version='1.0' encoding='utf-8'?>
-<testsuite name="rtlverify" tests="14" failures="0" errors="0" time="71.44">
-  <testcase classname="sim.alu" name="alu.seed1" time="5.60" />
-  <testcase classname="sim.alu" name="alu.seed7" time="5.62" />
-  <testcase classname="sim.alu" name="alu.seed42" time="6.03" />
-  <testcase classname="sim.sync_fifo" name="sync_fifo.seed1" time="5.91" />
-  <testcase classname="sim.sync_fifo" name="sync_fifo.seed7" time="5.80" />
-  <testcase classname="sim.sync_fifo" name="sync_fifo.seed42" time="6.13" />
-  <testcase classname="sim.uart_tx" name="uart_tx.seed1" time="6.22" />
-  <testcase classname="sim.uart_tx" name="uart_tx.seed7" time="6.32" />
-  <testcase classname="sim.uart_tx" name="uart_tx.seed42" time="5.71" />
-  <testcase classname="sim.uart_tx_smoke" name="uart_tx_smoke.seed1" time="6.59" />
-  <testcase classname="sim.sync_fifo_full_off_by_one" name="sync_fifo_full_off_by_one.seed1" time="5.72" />
-  <testcase classname="sim.alu_sra_logical" name="alu_sra_logical.seed1" time="5.71" />
+<testsuite name="rtlverify" tests="14" failures="0" errors="0" time="65.31">
+  <testcase classname="sim.alu" name="alu.seed1" time="5.24" />
+  <testcase classname="sim.alu" name="alu.seed7" time="5.09" />
+  <testcase classname="sim.alu" name="alu.seed42" time="5.19" />
+  <testcase classname="sim.sync_fifo" name="sync_fifo.seed1" time="5.32" />
+  <testcase classname="sim.sync_fifo" name="sync_fifo.seed7" time="5.21" />
+  <testcase classname="sim.sync_fifo" name="sync_fifo.seed42" time="5.43" />
+  <testcase classname="sim.uart_tx" name="uart_tx.seed1" time="5.23" />
+  <testcase classname="sim.uart_tx" name="uart_tx.seed7" time="7.48" />
+  <testcase classname="sim.uart_tx" name="uart_tx.seed42" time="5.09" />
+  <testcase classname="sim.uart_tx_smoke" name="uart_tx_smoke.seed1" time="4.96" />
+  <testcase classname="sim.sync_fifo_full_off_by_one" name="sync_fifo_full_off_by_one.seed1" time="5.56" />
+  <testcase classname="sim.alu_sra_logical" name="alu_sra_logical.seed1" time="5.45" />
   <testcase classname="impl" name="uart_tx @ 250 MHz" time="0" />
   <testcase classname="impl" name="sync_fifo 32x64 @ 625 MHz" time="0" />
 </testsuite>

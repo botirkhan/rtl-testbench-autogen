@@ -1,6 +1,6 @@
 # rtlverify regression report
 
-Simulator: `xsim`. Wall time: 71.4 s. Overall: **PASS**
+Simulator: `xsim`. Wall time: 65.3 s. Overall: **PASS**
 
 ## Simulation
 
