@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+build/
+dist/
+
+# Vivado / xsim
+xsim.dir/
+.Xil/
+*.jou
+*.pb
+*.wdb
+webtalk*
+vivado*.log
+vivado*.str
+xelab.*
+xvlog.*
+xsim*.log

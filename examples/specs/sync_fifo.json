@@ -1,0 +1,441 @@
+{
+  "module": "sync_fifo",
+  "description": "Synchronous FIFO with registered read data. The model is a circular buffer with an explicit occupancy counter; every output is compared every cycle.",
+  "parameters": [
+    {
+      "name": "WIDTH",
+      "value": "8"
+    },
+    {
+      "name": "DEPTH",
+      "value": "16"
+    }
+  ],
+  "clock": {
+    "name": "clk",
+    "period_ns": 10.0
+  },
+  "reset": {
+    "name": "rst_n",
+    "active_low": true,
+    "cycles": 4
+  },
+  "model": {
+    "state": "logic [WIDTH-1:0] m_q [DEPTH];\nint m_head, m_tail, m_count;\nlogic [WIDTH-1:0] m_rd_data;",
+    "reset": "m_head = 0;\nm_tail = 0;\nm_count = 0;\nm_rd_data = '0;",
+    "outputs": "exp_rd_data = m_rd_data;\nexp_full = (m_count == DEPTH);\nexp_empty = (m_count == 0);\nexp_count = m_count;",
+    "clock": "bit do_wr, do_rd;\ndo_wr = wr_en && (m_count < DEPTH);\ndo_rd = rd_en && (m_count > 0);\nif (do_rd) begin\n  m_rd_data = m_q[m_head];\n  m_head = (m_head + 1) % DEPTH;\nend\nif (do_wr) begin\n  m_q[m_tail] = wr_data;\n  m_tail = (m_tail + 1) % DEPTH;\nend\nm_count = m_count + int'(do_wr) - int'(do_rd);"
+  },
+  "checks": [
+    {
+      "signal": "rd_data",
+      "kind": "equal",
+      "when": "1"
+    },
+    {
+      "signal": "full",
+      "kind": "equal",
+      "when": "1"
+    },
+    {
+      "signal": "empty",
+      "kind": "equal",
+      "when": "1"
+    },
+    {
+      "signal": "count",
+      "kind": "equal",
+      "when": "1"
+    }
+  ],
+  "tests": [
+    {
+      "name": "reset_state",
+      "description": "Outputs after reset: empty, count 0",
+      "steps": [
+        {
+          "drive": [],
+          "repeat": 3,
+          "comment": ""
+        }
+      ]
+    },
+    {
+      "name": "fill_to_full",
+      "description": "Write DEPTH+2 words; the extra writes must be dropped",
+      "steps": [
+        {
+          "drive": [
+            {
+              "signal": "wr_en",
+              "value": "1'b1"
+            },
+            {
+              "signal": "wr_data",
+              "value": "$urandom"
+            }
+          ],
+          "repeat": 18,
+          "comment": ""
+        },
+        {
+          "drive": [
+            {
+              "signal": "wr_en",
+              "value": "1'b0"
+            }
+          ],
+          "repeat": 2,
+          "comment": ""
+        }
+      ]
+    },
+    {
+      "name": "drain_to_empty",
+      "description": "Read DEPTH+2 times; the extra reads must not underflow",
+      "steps": [
+        {
+          "drive": [
+            {
+              "signal": "rd_en",
+              "value": "1'b1"
+            }
+          ],
+          "repeat": 18,
+          "comment": ""
+        },
+        {
+          "drive": [
+            {
+              "signal": "rd_en",
+              "value": "1'b0"
+            }
+          ],
+          "repeat": 2,
+          "comment": ""
+        }
+      ]
+    },
+    {
+      "name": "simultaneous_rw",
+      "description": "Concurrent read and write at half occupancy, full and empty",
+      "steps": [
+        {
+          "drive": [
+            {
+              "signal": "wr_en",
+              "value": "1'b1"
+            },
+            {
+              "signal": "wr_data",
+              "value": "$urandom"
+            }
+          ],
+          "repeat": 8,
+          "comment": "half full"
+        },
+        {
+          "drive": [
+            {
+              "signal": "wr_en",
+              "value": "1'b1"
+            },
+            {
+              "signal": "rd_en",
+              "value": "1'b1"
+            },
+            {
+              "signal": "wr_data",
+              "value": "$urandom"
+            }
+          ],
+          "repeat": 50,
+          "comment": ""
+        },
+        {
+          "drive": [
+            {
+              "signal": "rd_en",
+              "value": "1'b0"
+            },
+            {
+              "signal": "wr_en",
+              "value": "1'b1"
+            },
+            {
+              "signal": "wr_data",
+              "value": "$urandom"
+            }
+          ],
+          "repeat": 10,
+          "comment": "fill"
+        },
+        {
+          "drive": [
+            {
+              "signal": "wr_en",
+              "value": "1'b1"
+            },
+            {
+              "signal": "rd_en",
+              "value": "1'b1"
+            },
+            {
+              "signal": "wr_data",
+              "value": "$urandom"
+            }
+          ],
+          "repeat": 5,
+          "comment": "r+w while full"
+        },
+        {
+          "drive": [
+            {
+              "signal": "wr_en",
+              "value": "1'b0"
+            },
+            {
+              "signal": "rd_en",
+              "value": "1'b1"
+            }
+          ],
+          "repeat": 20,
+          "comment": "drain"
+        },
+        {
+          "drive": [
+            {
+              "signal": "wr_en",
+              "value": "1'b1"
+            },
+            {
+              "signal": "rd_en",
+              "value": "1'b1"
+            },
+            {
+              "signal": "wr_data",
+              "value": "$urandom"
+            }
+          ],
+          "repeat": 5,
+          "comment": "r+w while empty"
+        },
+        {
+          "drive": [
+            {
+              "signal": "wr_en",
+              "value": "1'b0"
+            },
+            {
+              "signal": "rd_en",
+              "value": "1'b0"
+            }
+          ],
+          "repeat": 2,
+          "comment": ""
+        }
+      ]
+    },
+    {
+      "name": "random_fill_bias",
+      "description": "Random traffic, 60% write / 40% read",
+      "steps": [
+        {
+          "drive": [
+            {
+              "signal": "wr_en",
+              "value": "($urandom_range(0, 99) < 60)"
+            },
+            {
+              "signal": "rd_en",
+              "value": "($urandom_range(0, 99) < 40)"
+            },
+            {
+              "signal": "wr_data",
+              "value": "$urandom"
+            }
+          ],
+          "repeat": 3000,
+          "comment": ""
+        }
+      ]
+    },
+    {
+      "name": "random_drain_bias",
+      "description": "Random traffic, 40% write / 60% read",
+      "steps": [
+        {
+          "drive": [
+            {
+              "signal": "wr_en",
+              "value": "($urandom_range(0, 99) < 40)"
+            },
+            {
+              "signal": "rd_en",
+              "value": "($urandom_range(0, 99) < 60)"
+            },
+            {
+              "signal": "wr_data",
+              "value": "$urandom"
+            }
+          ],
+          "repeat": 3000,
+          "comment": ""
+        }
+      ]
+    },
+    {
+      "name": "reset_mid_traffic",
+      "description": "Asynchronous reset while partially full",
+      "steps": [
+        {
+          "drive": [
+            {
+              "signal": "wr_en",
+              "value": "1'b1"
+            },
+            {
+              "signal": "rd_en",
+              "value": "1'b0"
+            },
+            {
+              "signal": "wr_data",
+              "value": "$urandom"
+            }
+          ],
+          "repeat": 6,
+          "comment": ""
+        },
+        {
+          "drive": [
+            {
+              "signal": "rst_n",
+              "value": "1'b0"
+            },
+            {
+              "signal": "wr_en",
+              "value": "1'b0"
+            }
+          ],
+          "repeat": 2,
+          "comment": ""
+        },
+        {
+          "drive": [
+            {
+              "signal": "rst_n",
+              "value": "1'b1"
+            }
+          ],
+          "repeat": 2,
+          "comment": ""
+        },
+        {
+          "drive": [
+            {
+              "signal": "wr_en",
+              "value": "1'b1"
+            },
+            {
+              "signal": "rd_en",
+              "value": "1'b1"
+            },
+            {
+              "signal": "wr_data",
+              "value": "$urandom"
+            }
+          ],
+          "repeat": 10,
+          "comment": ""
+        },
+        {
+          "drive": [
+            {
+              "signal": "wr_en",
+              "value": "1'b0"
+            },
+            {
+              "signal": "rd_en",
+              "value": "1'b0"
+            }
+          ],
+          "repeat": 2,
+          "comment": ""
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "name": "full",
+      "expr": "full"
+    },
+    {
+      "name": "empty",
+      "expr": "empty"
+    },
+    {
+      "name": "write_when_full",
+      "expr": "wr_en && full"
+    },
+    {
+      "name": "read_when_empty",
+      "expr": "rd_en && empty"
+    },
+    {
+      "name": "rw_same_cycle",
+      "expr": "wr_en && rd_en && !full && !empty"
+    },
+    {
+      "name": "rw_when_full",
+      "expr": "wr_en && rd_en && full"
+    }
+  ],
+  "plan": [
+    {
+      "id": "FIFO-1",
+      "feature": "Reset clears occupancy and flags",
+      "tests": [
+        "reset_state",
+        "reset_mid_traffic"
+      ]
+    },
+    {
+      "id": "FIFO-2",
+      "feature": "Data ordering and integrity",
+      "tests": [
+        "fill_to_full",
+        "drain_to_empty",
+        "random_fill_bias",
+        "random_drain_bias"
+      ]
+    },
+    {
+      "id": "FIFO-3",
+      "feature": "full asserts at exactly DEPTH entries; overflow writes dropped",
+      "tests": [
+        "fill_to_full",
+        "simultaneous_rw"
+      ]
+    },
+    {
+      "id": "FIFO-4",
+      "feature": "empty flag; underflow reads ignored",
+      "tests": [
+        "drain_to_empty",
+        "simultaneous_rw"
+      ]
+    },
+    {
+      "id": "FIFO-5",
+      "feature": "Concurrent read/write keeps count stable",
+      "tests": [
+        "simultaneous_rw",
+        "random_fill_bias"
+      ]
+    }
+  ],
+  "timeout_cycles": 20000,
+  "generator": "reference",
+  "version": 1
+}

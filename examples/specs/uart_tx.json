@@ -1,0 +1,352 @@
+{
+  "module": "uart_tx",
+  "description": "8N1 UART transmitter. The model is a frame-tick counter: after a start is accepted, tick t drives frame bit t / CLKS_PER_BIT (start, d0..d7, stop), independent of the RTL's state machine.",
+  "parameters": [
+    {
+      "name": "CLKS_PER_BIT",
+      "value": "4"
+    }
+  ],
+  "clock": {
+    "name": "clk",
+    "period_ns": 10.0
+  },
+  "reset": {
+    "name": "rst",
+    "active_low": false,
+    "cycles": 3
+  },
+  "model": {
+    "state": "bit m_active;\nint m_tick;\nlogic [7:0] m_byte;\nbit m_done;",
+    "reset": "m_active = 0;\nm_tick = 0;\nm_byte = '0;\nm_done = 0;",
+    "outputs": "int b;\nexp_busy = m_active;\nexp_done = m_done;\nif (!m_active) exp_tx = 1'b1;\nelse begin\n  b = m_tick / CLKS_PER_BIT;\n  if (b == 0) exp_tx = 1'b0;\n  else if (b <= 8) exp_tx = m_byte[b-1];\n  else exp_tx = 1'b1;\nend",
+    "clock": "m_done = 0;\nif (m_active) begin\n  m_tick = m_tick + 1;\n  if (m_tick == 10 * CLKS_PER_BIT) begin\n    m_active = 0;\n    m_done = 1;\n  end\nend else if (tx_start) begin\n  m_active = 1;\n  m_tick = 0;\n  m_byte = tx_data;\nend"
+  },
+  "checks": [
+    {
+      "signal": "tx",
+      "kind": "equal",
+      "when": "1"
+    },
+    {
+      "signal": "busy",
+      "kind": "equal",
+      "when": "1"
+    },
+    {
+      "signal": "done",
+      "kind": "equal",
+      "when": "1"
+    }
+  ],
+  "tests": [
+    {
+      "name": "idle_line",
+      "description": "Line idles high, not busy",
+      "steps": [
+        {
+          "drive": [],
+          "repeat": 20,
+          "comment": ""
+        }
+      ]
+    },
+    {
+      "name": "single_byte",
+      "description": "One frame of 0x55, then idle",
+      "steps": [
+        {
+          "drive": [
+            {
+              "signal": "tx_data",
+              "value": "8'h55"
+            },
+            {
+              "signal": "tx_start",
+              "value": "1'b1"
+            }
+          ],
+          "repeat": 1,
+          "comment": ""
+        },
+        {
+          "drive": [
+            {
+              "signal": "tx_start",
+              "value": "1'b0"
+            },
+            {
+              "signal": "tx_data",
+              "value": "8'h00"
+            }
+          ],
+          "repeat": 45,
+          "comment": ""
+        }
+      ]
+    },
+    {
+      "name": "edge_bytes",
+      "description": "0x00, 0xFF and 0x80 frames",
+      "steps": [
+        {
+          "drive": [
+            {
+              "signal": "tx_data",
+              "value": "8'h00"
+            },
+            {
+              "signal": "tx_start",
+              "value": "1'b1"
+            }
+          ],
+          "repeat": 1,
+          "comment": ""
+        },
+        {
+          "drive": [
+            {
+              "signal": "tx_start",
+              "value": "1'b0"
+            }
+          ],
+          "repeat": 42,
+          "comment": ""
+        },
+        {
+          "drive": [
+            {
+              "signal": "tx_data",
+              "value": "8'hFF"
+            },
+            {
+              "signal": "tx_start",
+              "value": "1'b1"
+            }
+          ],
+          "repeat": 1,
+          "comment": ""
+        },
+        {
+          "drive": [
+            {
+              "signal": "tx_start",
+              "value": "1'b0"
+            }
+          ],
+          "repeat": 42,
+          "comment": ""
+        },
+        {
+          "drive": [
+            {
+              "signal": "tx_data",
+              "value": "8'h80"
+            },
+            {
+              "signal": "tx_start",
+              "value": "1'b1"
+            }
+          ],
+          "repeat": 1,
+          "comment": ""
+        },
+        {
+          "drive": [
+            {
+              "signal": "tx_start",
+              "value": "1'b0"
+            }
+          ],
+          "repeat": 42,
+          "comment": ""
+        }
+      ]
+    },
+    {
+      "name": "back_to_back",
+      "description": "tx_start held high: each frame starts on the first idle cycle",
+      "steps": [
+        {
+          "drive": [
+            {
+              "signal": "tx_start",
+              "value": "1'b1"
+            },
+            {
+              "signal": "tx_data",
+              "value": "$urandom"
+            }
+          ],
+          "repeat": 164,
+          "comment": ""
+        },
+        {
+          "drive": [
+            {
+              "signal": "tx_start",
+              "value": "1'b0"
+            }
+          ],
+          "repeat": 42,
+          "comment": ""
+        }
+      ]
+    },
+    {
+      "name": "start_while_busy",
+      "description": "Random start pulses and data changes during frames are ignored",
+      "steps": [
+        {
+          "drive": [
+            {
+              "signal": "tx_start",
+              "value": "($urandom_range(0, 9) == 0)"
+            },
+            {
+              "signal": "tx_data",
+              "value": "$urandom"
+            }
+          ],
+          "repeat": 3000,
+          "comment": ""
+        }
+      ]
+    },
+    {
+      "name": "reset_during_frame",
+      "description": "Synchronous reset aborts a frame and returns the line high",
+      "steps": [
+        {
+          "drive": [
+            {
+              "signal": "tx_start",
+              "value": "1'b1"
+            },
+            {
+              "signal": "tx_data",
+              "value": "8'hA5"
+            }
+          ],
+          "repeat": 1,
+          "comment": ""
+        },
+        {
+          "drive": [
+            {
+              "signal": "tx_start",
+              "value": "1'b0"
+            }
+          ],
+          "repeat": 17,
+          "comment": ""
+        },
+        {
+          "drive": [
+            {
+              "signal": "rst",
+              "value": "1'b1"
+            }
+          ],
+          "repeat": 2,
+          "comment": ""
+        },
+        {
+          "drive": [
+            {
+              "signal": "rst",
+              "value": "1'b0"
+            }
+          ],
+          "repeat": 10,
+          "comment": ""
+        },
+        {
+          "drive": [
+            {
+              "signal": "tx_start",
+              "value": "1'b1"
+            },
+            {
+              "signal": "tx_data",
+              "value": "8'h3C"
+            }
+          ],
+          "repeat": 1,
+          "comment": ""
+        },
+        {
+          "drive": [
+            {
+              "signal": "tx_start",
+              "value": "1'b0"
+            }
+          ],
+          "repeat": 42,
+          "comment": ""
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "name": "frame_done",
+      "expr": "done"
+    },
+    {
+      "name": "start_accepted",
+      "expr": "tx_start && !busy"
+    },
+    {
+      "name": "start_while_busy",
+      "expr": "tx_start && busy"
+    },
+    {
+      "name": "line_low",
+      "expr": "!tx"
+    }
+  ],
+  "plan": [
+    {
+      "id": "UART-1",
+      "feature": "Idle line high, busy low",
+      "tests": [
+        "idle_line"
+      ]
+    },
+    {
+      "id": "UART-2",
+      "feature": "Frame format: start, 8 data bits LSB first, stop; CLKS_PER_BIT clocks per bit",
+      "tests": [
+        "single_byte",
+        "edge_bytes"
+      ]
+    },
+    {
+      "id": "UART-3",
+      "feature": "done pulses for one cycle at the end of a frame",
+      "tests": [
+        "single_byte",
+        "back_to_back"
+      ]
+    },
+    {
+      "id": "UART-4",
+      "feature": "tx_start ignored while busy; tx_data latched at start",
+      "tests": [
+        "start_while_busy",
+        "back_to_back"
+      ]
+    },
+    {
+      "id": "UART-5",
+      "feature": "Reset aborts a frame",
+      "tests": [
+        "reset_during_frame"
+      ]
+    }
+  ],
+  "timeout_cycles": 20000,
+  "generator": "reference",
+  "version": 1
+}
