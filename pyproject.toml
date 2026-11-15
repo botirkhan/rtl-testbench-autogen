@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rtlverify"
+version = "0.1.0"
+description = "LLM-assisted self-checking SystemVerilog testbench generation and Vivado/xsim log analysis"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "botirkhan" }]
+keywords = ["systemverilog", "verification", "testbench", "vivado", "xsim", "llm", "claude"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+    "License :: OSI Approved :: MIT License",
+]
+dependencies = []
+
+[project.optional-dependencies]
+llm = ["anthropic>=0.70"]
+dev = ["pytest>=8", "anthropic>=0.70"]
+
+[project.scripts]
+rtlverify = "rtlverify.cli:main"
+
+[tool.setuptools]
+packages = ["rtlverify"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

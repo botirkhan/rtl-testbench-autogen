@@ -1,0 +1,33 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: Install rtlverify
+        run: pip install -e ".[dev]"
+      - name: Unit and simulation tests
+        run: pytest -v
+      - name: Regression (Icarus)
+        run: scripts/run_regression.sh icarus build/regression
+      - name: Publish summary
+        if: always()
+        run: cat build/regression/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regression-${{ matrix.python }}
+          path: build/regression

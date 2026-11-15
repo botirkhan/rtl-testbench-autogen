@@ -1,0 +1,64 @@
+# Regression manifest for `rtlverify regress regression.toml`.
+# Paths are relative to this file.
+
+[settings]
+simulator = "auto"          # auto | xsim | icarus
+out_dir   = "build/regression"
+
+# ---- golden designs: every seed must pass ----------------------------------
+[[dut]]
+name   = "alu"
+rtl    = ["examples/rtl/alu.sv"]
+spec   = "examples/specs/alu.json"
+seeds  = [1, 7, 42]
+
+[[dut]]
+name   = "sync_fifo"
+rtl    = ["examples/rtl/sync_fifo.sv"]
+spec   = "examples/specs/sync_fifo.json"
+seeds  = [1, 7, 42]
+
+[[dut]]
+name   = "uart_tx"
+rtl    = ["examples/rtl/uart_tx.sv"]
+spec   = "examples/specs/uart_tx.json"
+seeds  = [1, 7, 42]
+
+# ---- interface-only smoke bench (no reference model, X/Z checks) ------------
+[[dut]]
+name    = "uart_tx_smoke"
+rtl     = ["examples/rtl/uart_tx.sv"]
+backend = "offline"
+seeds   = [1]
+
+# ---- known-bad designs: the bench must catch the bug ------------------------
+[[dut]]
+name   = "sync_fifo_full_off_by_one"
+rtl    = ["examples/rtl/bugs/sync_fifo_full_off_by_one.sv"]
+spec   = "examples/specs/sync_fifo.json"
+seeds  = [1]
+expect = "fail"
+
+[[dut]]
+name   = "alu_sra_logical"
+rtl    = ["examples/rtl/bugs/alu_sra_logical.sv"]
+spec   = "examples/specs/alu.json"
+seeds  = [1]
+expect = "fail"
+
+# ---- Vivado implementation reports (xc7a100tcsg324-1, out of context) -------
+[[implementation]]
+name          = "uart_tx @ 250 MHz"
+part          = "xc7a100tcsg324-1"
+timing        = "examples/reports/uart_tx/timing_summary.rpt"
+power         = "examples/reports/uart_tx/power.rpt"
+utilization   = "examples/reports/uart_tx/utilization.rpt"
+expect_timing = "met"
+
+[[implementation]]
+name          = "sync_fifo 32x64 @ 625 MHz"
+part          = "xc7a100tcsg324-1"
+timing        = "examples/reports/sync_fifo/timing_summary.rpt"
+power         = "examples/reports/sync_fifo/power.rpt"
+utilization   = "examples/reports/sync_fifo/utilization.rpt"
+expect_timing = "violated"
