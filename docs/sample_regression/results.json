@@ -1,0 +1,1529 @@
+{
+  "simulator": "xsim",
+  "ok": true,
+  "duration_s": 71.4,
+  "duts": [
+    {
+      "name": "alu",
+      "module": "alu",
+      "rtl": [
+        "examples/rtl/alu.sv"
+      ],
+      "expect": "pass",
+      "status": "PASS",
+      "verdict": "OK",
+      "spec_generator": "reference",
+      "repairs": 0,
+      "error": null,
+      "runs": [
+        {
+          "seed": 1,
+          "log": "build/regression/alu/seed_1/sim.log",
+          "duration_s": 5.6,
+          "status": "PASS",
+          "dut": "alu",
+          "checks": 7830,
+          "errors": 0,
+          "cycles": 3916,
+          "tests": [
+            {
+              "name": "directed_corners",
+              "errors": 0
+            },
+            {
+              "name": "random_all_ops",
+              "errors": 0
+            },
+            {
+              "name": "random_shifts",
+              "errors": 0
+            },
+            {
+              "name": "signed_compare",
+              "errors": 0
+            },
+            {
+              "name": "illegal_ops",
+              "errors": 0
+            }
+          ],
+          "failures": [],
+          "coverage": {
+            "op_add": 378,
+            "op_sub": 252,
+            "op_sll": 435,
+            "op_srl": 483,
+            "sra_negative": 253,
+            "slt_true": 210,
+            "sltu_true": 177,
+            "zero_flag": 660,
+            "illegal_op": 100
+          },
+          "check_counts": {
+            "equal:y": {
+              "checks": 3915,
+              "errors": 0
+            },
+            "equal:zero": {
+              "checks": 3915,
+              "errors": 0
+            }
+          },
+          "messages": [],
+          "signatures": [],
+          "failed_stage": null,
+          "coverage_holes": []
+        },
+        {
+          "seed": 7,
+          "log": "build/regression/alu/seed_7/sim.log",
+          "duration_s": 5.62,
+          "status": "PASS",
+          "dut": "alu",
+          "checks": 7830,
+          "errors": 0,
+          "cycles": 3916,
+          "tests": [
+            {
+              "name": "directed_corners",
+              "errors": 0
+            },
+            {
+              "name": "random_all_ops",
+              "errors": 0
+            },
+            {
+              "name": "random_shifts",
+              "errors": 0
+            },
+            {
+              "name": "signed_compare",
+              "errors": 0
+            },
+            {
+              "name": "illegal_ops",
+              "errors": 0
+            }
+          ],
+          "failures": [],
+          "coverage": {
+            "op_add": 345,
+            "op_sub": 255,
+            "op_sll": 440,
+            "op_srl": 510,
+            "sra_negative": 203,
+            "slt_true": 239,
+            "sltu_true": 206,
+            "zero_flag": 645,
+            "illegal_op": 100
+          },
+          "check_counts": {
+            "equal:y": {
+              "checks": 3915,
+              "errors": 0
+            },
+            "equal:zero": {
+              "checks": 3915,
+              "errors": 0
+            }
+          },
+          "messages": [],
+          "signatures": [],
+          "failed_stage": null,
+          "coverage_holes": []
+        },
+        {
+          "seed": 42,
+          "log": "build/regression/alu/seed_42/sim.log",
+          "duration_s": 6.03,
+          "status": "PASS",
+          "dut": "alu",
+          "checks": 7830,
+          "errors": 0,
+          "cycles": 3916,
+          "tests": [
+            {
+              "name": "directed_corners",
+              "errors": 0
+            },
+            {
+              "name": "random_all_ops",
+              "errors": 0
+            },
+            {
+              "name": "random_shifts",
+              "errors": 0
+            },
+            {
+              "name": "signed_compare",
+              "errors": 0
+            },
+            {
+              "name": "illegal_ops",
+              "errors": 0
+            }
+          ],
+          "failures": [],
+          "coverage": {
+            "op_add": 336,
+            "op_sub": 255,
+            "op_sll": 427,
+            "op_srl": 531,
+            "sra_negative": 222,
+            "slt_true": 256,
+            "sltu_true": 171,
+            "zero_flag": 600,
+            "illegal_op": 100
+          },
+          "check_counts": {
+            "equal:y": {
+              "checks": 3915,
+              "errors": 0
+            },
+            "equal:zero": {
+              "checks": 3915,
+              "errors": 0
+            }
+          },
+          "messages": [],
+          "signatures": [],
+          "failed_stage": null,
+          "coverage_holes": []
+        }
+      ]
+    },
+    {
+      "name": "sync_fifo",
+      "module": "sync_fifo",
+      "rtl": [
+        "examples/rtl/sync_fifo.sv"
+      ],
+      "expect": "pass",
+      "status": "PASS",
+      "verdict": "OK",
+      "spec_generator": "reference",
+      "repairs": 0,
+      "error": null,
+      "runs": [
+        {
+          "seed": 1,
+          "log": "build/regression/sync_fifo/seed_1/sim.log",
+          "duration_s": 5.91,
+          "status": "PASS",
+          "dut": "sync_fifo",
+          "checks": 24664,
+          "errors": 0,
+          "cycles": 6170,
+          "tests": [
+            {
+              "name": "reset_state",
+              "errors": 0
+            },
+            {
+              "name": "fill_to_full",
+              "errors": 0
+            },
+            {
+              "name": "drain_to_empty",
+              "errors": 0
+            },
+            {
+              "name": "simultaneous_rw",
+              "errors": 0
+            },
+            {
+              "name": "random_fill_bias",
+              "errors": 0
+            },
+            {
+              "name": "random_drain_bias",
+              "errors": 0
+            },
+            {
+              "name": "reset_mid_traffic",
+              "errors": 0
+            }
+          ],
+          "failures": [],
+          "coverage": {
+            "full": 981,
+            "empty": 1019,
+            "write_when_full": 592,
+            "read_when_empty": 616,
+            "rw_same_cycle": 1039,
+            "rw_when_full": 238
+          },
+          "check_counts": {
+            "equal:rd_data": {
+              "checks": 6166,
+              "errors": 0
+            },
+            "equal:full": {
+              "checks": 6166,
+              "errors": 0
+            },
+            "equal:empty": {
+              "checks": 6166,
+              "errors": 0
+            },
+            "equal:count": {
+              "checks": 6166,
+              "errors": 0
+            }
+          },
+          "messages": [],
+          "signatures": [],
+          "failed_stage": null,
+          "coverage_holes": []
+        },
+        {
+          "seed": 7,
+          "log": "build/regression/sync_fifo/seed_7/sim.log",
+          "duration_s": 5.8,
+          "status": "PASS",
+          "dut": "sync_fifo",
+          "checks": 24664,
+          "errors": 0,
+          "cycles": 6170,
+          "tests": [
+            {
+              "name": "reset_state",
+              "errors": 0
+            },
+            {
+              "name": "fill_to_full",
+              "errors": 0
+            },
+            {
+              "name": "drain_to_empty",
+              "errors": 0
+            },
+            {
+              "name": "simultaneous_rw",
+              "errors": 0
+            },
+            {
+              "name": "random_fill_bias",
+              "errors": 0
+            },
+            {
+              "name": "random_drain_bias",
+              "errors": 0
+            },
+            {
+              "name": "reset_mid_traffic",
+              "errors": 0
+            }
+          ],
+          "failures": [],
+          "coverage": {
+            "full": 1067,
+            "empty": 1013,
+            "write_when_full": 642,
+            "read_when_empty": 618,
+            "rw_same_cycle": 993,
+            "rw_when_full": 246
+          },
+          "check_counts": {
+            "equal:rd_data": {
+              "checks": 6166,
+              "errors": 0
+            },
+            "equal:full": {
+              "checks": 6166,
+              "errors": 0
+            },
+            "equal:empty": {
+              "checks": 6166,
+              "errors": 0
+            },
+            "equal:count": {
+              "checks": 6166,
+              "errors": 0
+            }
+          },
+          "messages": [],
+          "signatures": [],
+          "failed_stage": null,
+          "coverage_holes": []
+        },
+        {
+          "seed": 42,
+          "log": "build/regression/sync_fifo/seed_42/sim.log",
+          "duration_s": 6.13,
+          "status": "PASS",
+          "dut": "sync_fifo",
+          "checks": 24664,
+          "errors": 0,
+          "cycles": 6170,
+          "tests": [
+            {
+              "name": "reset_state",
+              "errors": 0
+            },
+            {
+              "name": "fill_to_full",
+              "errors": 0
+            },
+            {
+              "name": "drain_to_empty",
+              "errors": 0
+            },
+            {
+              "name": "simultaneous_rw",
+              "errors": 0
+            },
+            {
+              "name": "random_fill_bias",
+              "errors": 0
+            },
+            {
+              "name": "random_drain_bias",
+              "errors": 0
+            },
+            {
+              "name": "reset_mid_traffic",
+              "errors": 0
+            }
+          ],
+          "failures": [],
+          "coverage": {
+            "full": 1066,
+            "empty": 1023,
+            "write_when_full": 630,
+            "read_when_empty": 605,
+            "rw_same_cycle": 1020,
+            "rw_when_full": 249
+          },
+          "check_counts": {
+            "equal:rd_data": {
+              "checks": 6166,
+              "errors": 0
+            },
+            "equal:full": {
+              "checks": 6166,
+              "errors": 0
+            },
+            "equal:empty": {
+              "checks": 6166,
+              "errors": 0
+            },
+            "equal:count": {
+              "checks": 6166,
+              "errors": 0
+            }
+          },
+          "messages": [],
+          "signatures": [],
+          "failed_stage": null,
+          "coverage_holes": []
+        }
+      ]
+    },
+    {
+      "name": "uart_tx",
+      "module": "uart_tx",
+      "rtl": [
+        "examples/rtl/uart_tx.sv"
+      ],
+      "expect": "pass",
+      "status": "PASS",
+      "verdict": "OK",
+      "spec_generator": "reference",
+      "repairs": 0,
+      "error": null,
+      "runs": [
+        {
+          "seed": 1,
+          "log": "build/regression/uart_tx/seed_1/sim.log",
+          "duration_s": 6.22,
+          "status": "PASS",
+          "dut": "uart_tx",
+          "checks": 10425,
+          "errors": 0,
+          "cycles": 3478,
+          "tests": [
+            {
+              "name": "idle_line",
+              "errors": 0
+            },
+            {
+              "name": "single_byte",
+              "errors": 0
+            },
+            {
+              "name": "edge_bytes",
+              "errors": 0
+            },
+            {
+              "name": "back_to_back",
+              "errors": 0
+            },
+            {
+              "name": "start_while_busy",
+              "errors": 0
+            },
+            {
+              "name": "reset_during_frame",
+              "errors": 0
+            }
+          ],
+          "failures": [],
+          "coverage": {
+            "frame_done": 70,
+            "start_accepted": 71,
+            "start_while_busy": 441,
+            "line_low": 1440
+          },
+          "check_counts": {
+            "equal:tx": {
+              "checks": 3475,
+              "errors": 0
+            },
+            "equal:busy": {
+              "checks": 3475,
+              "errors": 0
+            },
+            "equal:done": {
+              "checks": 3475,
+              "errors": 0
+            }
+          },
+          "messages": [],
+          "signatures": [],
+          "failed_stage": null,
+          "coverage_holes": []
+        },
+        {
+          "seed": 7,
+          "log": "build/regression/uart_tx/seed_7/sim.log",
+          "duration_s": 6.32,
+          "status": "PASS",
+          "dut": "uart_tx",
+          "checks": 10425,
+          "errors": 0,
+          "cycles": 3478,
+          "tests": [
+            {
+              "name": "idle_line",
+              "errors": 0
+            },
+            {
+              "name": "single_byte",
+              "errors": 0
+            },
+            {
+              "name": "edge_bytes",
+              "errors": 0
+            },
+            {
+              "name": "back_to_back",
+              "errors": 0
+            },
+            {
+              "name": "start_while_busy",
+              "errors": 0
+            },
+            {
+              "name": "reset_during_frame",
+              "errors": 0
+            }
+          ],
+          "failures": [],
+          "coverage": {
+            "frame_done": 68,
+            "start_accepted": 69,
+            "start_while_busy": 433,
+            "line_low": 1464
+          },
+          "check_counts": {
+            "equal:tx": {
+              "checks": 3475,
+              "errors": 0
+            },
+            "equal:busy": {
+              "checks": 3475,
+              "errors": 0
+            },
+            "equal:done": {
+              "checks": 3475,
+              "errors": 0
+            }
+          },
+          "messages": [],
+          "signatures": [],
+          "failed_stage": null,
+          "coverage_holes": []
+        },
+        {
+          "seed": 42,
+          "log": "build/regression/uart_tx/seed_42/sim.log",
+          "duration_s": 5.71,
+          "status": "PASS",
+          "dut": "uart_tx",
+          "checks": 10425,
+          "errors": 0,
+          "cycles": 3478,
+          "tests": [
+            {
+              "name": "idle_line",
+              "errors": 0
+            },
+            {
+              "name": "single_byte",
+              "errors": 0
+            },
+            {
+              "name": "edge_bytes",
+              "errors": 0
+            },
+            {
+              "name": "back_to_back",
+              "errors": 0
+            },
+            {
+              "name": "start_while_busy",
+              "errors": 0
+            },
+            {
+              "name": "reset_during_frame",
+              "errors": 0
+            }
+          ],
+          "failures": [],
+          "coverage": {
+            "frame_done": 68,
+            "start_accepted": 69,
+            "start_while_busy": 423,
+            "line_low": 1428
+          },
+          "check_counts": {
+            "equal:tx": {
+              "checks": 3475,
+              "errors": 0
+            },
+            "equal:busy": {
+              "checks": 3475,
+              "errors": 0
+            },
+            "equal:done": {
+              "checks": 3475,
+              "errors": 0
+            }
+          },
+          "messages": [],
+          "signatures": [],
+          "failed_stage": null,
+          "coverage_holes": []
+        }
+      ]
+    },
+    {
+      "name": "uart_tx_smoke",
+      "module": "uart_tx",
+      "rtl": [
+        "examples/rtl/uart_tx.sv"
+      ],
+      "expect": "pass",
+      "status": "PASS",
+      "verdict": "OK",
+      "spec_generator": "offline",
+      "repairs": 0,
+      "error": null,
+      "runs": [
+        {
+          "seed": 1,
+          "log": "build/regression/uart_tx_smoke/seed_1/sim.log",
+          "duration_s": 6.59,
+          "status": "PASS",
+          "dut": "uart_tx",
+          "checks": 6207,
+          "errors": 0,
+          "cycles": 2073,
+          "tests": [
+            {
+              "name": "all_zero",
+              "errors": 0
+            },
+            {
+              "name": "all_ones",
+              "errors": 0
+            },
+            {
+              "name": "random",
+              "errors": 0
+            },
+            {
+              "name": "reset_mid_run",
+              "errors": 0
+            }
+          ],
+          "failures": [],
+          "coverage": {
+            "tx_high": 1091,
+            "tx_low": 976,
+            "busy_high": 1964,
+            "busy_low": 103,
+            "done_high": 24,
+            "done_low": 2043
+          },
+          "check_counts": {
+            "known:tx": {
+              "checks": 2069,
+              "errors": 0
+            },
+            "known:busy": {
+              "checks": 2069,
+              "errors": 0
+            },
+            "known:done": {
+              "checks": 2069,
+              "errors": 0
+            }
+          },
+          "messages": [],
+          "signatures": [],
+          "failed_stage": null,
+          "coverage_holes": []
+        }
+      ]
+    },
+    {
+      "name": "sync_fifo_full_off_by_one",
+      "module": "sync_fifo",
+      "rtl": [
+        "examples/rtl/bugs/sync_fifo_full_off_by_one.sv"
+      ],
+      "expect": "fail",
+      "status": "FAIL",
+      "verdict": "OK",
+      "spec_generator": "reference",
+      "repairs": 0,
+      "error": null,
+      "runs": [
+        {
+          "seed": 1,
+          "log": "build/regression/sync_fifo_full_off_by_one/seed_1/sim.log",
+          "duration_s": 5.72,
+          "status": "FAIL",
+          "dut": "sync_fifo",
+          "checks": 24664,
+          "errors": 5973,
+          "cycles": 6170,
+          "tests": [
+            {
+              "name": "reset_state",
+              "errors": 0
+            },
+            {
+              "name": "fill_to_full",
+              "errors": 5
+            },
+            {
+              "name": "drain_to_empty",
+              "errors": 21
+            },
+            {
+              "name": "simultaneous_rw",
+              "errors": 37
+            },
+            {
+              "name": "random_fill_bias",
+              "errors": 5797
+            },
+            {
+              "name": "random_drain_bias",
+              "errors": 113
+            },
+            {
+              "name": "reset_mid_traffic",
+              "errors": 0
+            }
+          ],
+          "failures": [
+            {
+              "signal": "full",
+              "kind": "equal",
+              "test": "fill_to_full",
+              "time": "230000",
+              "cycle": 23,
+              "expected": "0x0",
+              "actual": "0x1"
+            },
+            {
+              "signal": "count",
+              "kind": "equal",
+              "test": "fill_to_full",
+              "time": "240000",
+              "cycle": 24,
+              "expected": "0x10",
+              "actual": "0xf"
+            },
+            {
+              "signal": "count",
+              "kind": "equal",
+              "test": "fill_to_full",
+              "time": "250000",
+              "cycle": 25,
+              "expected": "0x10",
+              "actual": "0xf"
+            },
+            {
+              "signal": "count",
+              "kind": "equal",
+              "test": "fill_to_full",
+              "time": "260000",
+              "cycle": 26,
+              "expected": "0x10",
+              "actual": "0xf"
+            },
+            {
+              "signal": "count",
+              "kind": "equal",
+              "test": "fill_to_full",
+              "time": "270000",
+              "cycle": 27,
+              "expected": "0x10",
+              "actual": "0xf"
+            },
+            {
+              "signal": "count",
+              "kind": "equal",
+              "test": "drain_to_empty",
+              "time": "280000",
+              "cycle": 28,
+              "expected": "0x10",
+              "actual": "0xf"
+            },
+            {
+              "signal": "count",
+              "kind": "equal",
+              "test": "drain_to_empty",
+              "time": "290000",
+              "cycle": 29,
+              "expected": "0xf",
+              "actual": "0xe"
+            },
+            {
+              "signal": "count",
+              "kind": "equal",
+              "test": "drain_to_empty",
+              "time": "300000",
+              "cycle": 30,
+              "expected": "0xe",
+              "actual": "0xd"
+            },
+            {
+              "signal": "count",
+              "kind": "equal",
+              "test": "drain_to_empty",
+              "time": "310000",
+              "cycle": 31,
+              "expected": "0xd",
+              "actual": "0xc"
+            },
+            {
+              "signal": "count",
+              "kind": "equal",
+              "test": "drain_to_empty",
+              "time": "320000",
+              "cycle": 32,
+              "expected": "0xc",
+              "actual": "0xb"
+            },
+            {
+              "signal": "count",
+              "kind": "equal",
+              "test": "drain_to_empty",
+              "time": "330000",
+              "cycle": 33,
+              "expected": "0xb",
+              "actual": "0xa"
+            },
+            {
+              "signal": "empty",
+              "kind": "equal",
+              "test": "drain_to_empty",
+              "time": "430000",
+              "cycle": 43,
+              "expected": "0x0",
+              "actual": "0x1"
+            },
+            {
+              "signal": "rd_data",
+              "kind": "equal",
+              "test": "drain_to_empty",
+              "time": "440000",
+              "cycle": 44,
+              "expected": "0x21",
+              "actual": "0x4a"
+            },
+            {
+              "signal": "rd_data",
+              "kind": "equal",
+              "test": "drain_to_empty",
+              "time": "450000",
+              "cycle": 45,
+              "expected": "0x21",
+              "actual": "0x4a"
+            },
+            {
+              "signal": "rd_data",
+              "kind": "equal",
+              "test": "drain_to_empty",
+              "time": "460000",
+              "cycle": 46,
+              "expected": "0x21",
+              "actual": "0x4a"
+            },
+            {
+              "signal": "rd_data",
+              "kind": "equal",
+              "test": "drain_to_empty",
+              "time": "470000",
+              "cycle": 47,
+              "expected": "0x21",
+              "actual": "0x4a"
+            },
+            {
+              "signal": "rd_data",
+              "kind": "equal",
+              "test": "simultaneous_rw",
+              "time": "480000",
+              "cycle": 48,
+              "expected": "0x21",
+              "actual": "0x4a"
+            },
+            {
+              "signal": "rd_data",
+              "kind": "equal",
+              "test": "simultaneous_rw",
+              "time": "490000",
+              "cycle": 49,
+              "expected": "0x21",
+              "actual": "0x4a"
+            },
+            {
+              "signal": "rd_data",
+              "kind": "equal",
+              "test": "simultaneous_rw",
+              "time": "500000",
+              "cycle": 50,
+              "expected": "0x21",
+              "actual": "0x4a"
+            },
+            {
+              "signal": "rd_data",
+              "kind": "equal",
+              "test": "simultaneous_rw",
+              "time": "510000",
+              "cycle": 51,
+              "expected": "0x21",
+              "actual": "0x4a"
+            },
+            {
+              "signal": "rd_data",
+              "kind": "equal",
+              "test": "simultaneous_rw",
+              "time": "520000",
+              "cycle": 52,
+              "expected": "0x21",
+              "actual": "0x4a"
+            },
+            {
+              "signal": "rd_data",
+              "kind": "equal",
+              "test": "simultaneous_rw",
+              "time": "530000",
+              "cycle": 53,
+              "expected": "0x21",
+              "actual": "0x4a"
+            },
+            {
+              "signal": "full",
+              "kind": "equal",
+              "test": "simultaneous_rw",
+              "time": "1130000",
+              "cycle": 113,
+              "expected": "0x0",
+              "actual": "0x1"
+            },
+            {
+              "signal": "empty",
+              "kind": "equal",
+              "test": "simultaneous_rw",
+              "time": "1350000",
+              "cycle": 135,
+              "expected": "0x0",
+              "actual": "0x1"
+            },
+            {
+              "signal": "full",
+              "kind": "equal",
+              "test": "random_fill_bias",
+              "time": "1940000",
+              "cycle": 194,
+              "expected": "0x0",
+              "actual": "0x1"
+            },
+            {
+              "signal": "full",
+              "kind": "equal",
+              "test": "random_fill_bias",
+              "time": "1960000",
+              "cycle": 196,
+              "expected": "0x0",
+              "actual": "0x1"
+            },
+            {
+              "signal": "full",
+              "kind": "equal",
+              "test": "random_fill_bias",
+              "time": "2320000",
+              "cycle": 232,
+              "expected": "0x0",
+              "actual": "0x1"
+            },
+            {
+              "signal": "full",
+              "kind": "equal",
+              "test": "random_fill_bias",
+              "time": "2330000",
+              "cycle": 233,
+              "expected": "0x0",
+              "actual": "0x1"
+            },
+            {
+              "signal": "empty",
+              "kind": "equal",
+              "test": "random_drain_bias",
+              "time": "32030000",
+              "cycle": 3203,
+              "expected": "0x0",
+              "actual": "0x1"
+            }
+          ],
+          "coverage": {
+            "full": 987,
+            "empty": 1022,
+            "write_when_full": 595,
+            "read_when_empty": 619,
+            "rw_same_cycle": 1038,
+            "rw_when_full": 238
+          },
+          "check_counts": {
+            "equal:rd_data": {
+              "checks": 6166,
+              "errors": 2952
+            },
+            "equal:full": {
+              "checks": 6166,
+              "errors": 6
+            },
+            "equal:empty": {
+              "checks": 6166,
+              "errors": 3
+            },
+            "equal:count": {
+              "checks": 6166,
+              "errors": 3012
+            }
+          },
+          "messages": [],
+          "signatures": [
+            {
+              "id": "50e74029",
+              "category": "mismatch",
+              "key": "equal:full",
+              "count": 6,
+              "tests": [
+                "fill_to_full",
+                "simultaneous_rw",
+                "random_fill_bias"
+              ],
+              "first": {
+                "signal": "full",
+                "kind": "equal",
+                "test": "fill_to_full",
+                "time": "230000",
+                "cycle": 23,
+                "expected": "0x0",
+                "actual": "0x1"
+              }
+            },
+            {
+              "id": "daeefead",
+              "category": "mismatch",
+              "key": "equal:count",
+              "count": 3012,
+              "tests": [
+                "fill_to_full",
+                "drain_to_empty"
+              ],
+              "first": {
+                "signal": "count",
+                "kind": "equal",
+                "test": "fill_to_full",
+                "time": "240000",
+                "cycle": 24,
+                "expected": "0x10",
+                "actual": "0xf"
+              }
+            },
+            {
+              "id": "082ff41c",
+              "category": "mismatch",
+              "key": "equal:empty",
+              "count": 3,
+              "tests": [
+                "drain_to_empty",
+                "simultaneous_rw",
+                "random_drain_bias"
+              ],
+              "first": {
+                "signal": "empty",
+                "kind": "equal",
+                "test": "drain_to_empty",
+                "time": "430000",
+                "cycle": 43,
+                "expected": "0x0",
+                "actual": "0x1"
+              }
+            },
+            {
+              "id": "db293541",
+              "category": "mismatch",
+              "key": "equal:rd_data",
+              "count": 2952,
+              "tests": [
+                "drain_to_empty",
+                "simultaneous_rw"
+              ],
+              "first": {
+                "signal": "rd_data",
+                "kind": "equal",
+                "test": "drain_to_empty",
+                "time": "440000",
+                "cycle": 44,
+                "expected": "0x21",
+                "actual": "0x4a"
+              }
+            }
+          ],
+          "failed_stage": null,
+          "coverage_holes": []
+        }
+      ]
+    },
+    {
+      "name": "alu_sra_logical",
+      "module": "alu",
+      "rtl": [
+        "examples/rtl/bugs/alu_sra_logical.sv"
+      ],
+      "expect": "fail",
+      "status": "FAIL",
+      "verdict": "OK",
+      "spec_generator": "reference",
+      "repairs": 0,
+      "error": null,
+      "runs": [
+        {
+          "seed": 1,
+          "log": "build/regression/alu_sra_logical/seed_1/sim.log",
+          "duration_s": 5.71,
+          "status": "FAIL",
+          "dut": "alu",
+          "checks": 7830,
+          "errors": 253,
+          "cycles": 3916,
+          "tests": [
+            {
+              "name": "directed_corners",
+              "errors": 2
+            },
+            {
+              "name": "random_all_ops",
+              "errors": 76
+            },
+            {
+              "name": "random_shifts",
+              "errors": 175
+            },
+            {
+              "name": "signed_compare",
+              "errors": 0
+            },
+            {
+              "name": "illegal_ops",
+              "errors": 0
+            }
+          ],
+          "failures": [
+            {
+              "signal": "y",
+              "kind": "equal",
+              "test": "directed_corners",
+              "time": "90000",
+              "cycle": 9,
+              "expected": "0xffffffff",
+              "actual": "0x1"
+            },
+            {
+              "signal": "y",
+              "kind": "equal",
+              "test": "directed_corners",
+              "time": "100000",
+              "cycle": 10,
+              "expected": "0xff000000",
+              "actual": "0xf000000"
+            },
+            {
+              "signal": "y",
+              "kind": "equal",
+              "test": "random_all_ops",
+              "time": "250000",
+              "cycle": 25,
+              "expected": "0xffff1977",
+              "actual": "0x11977"
+            },
+            {
+              "signal": "y",
+              "kind": "equal",
+              "test": "random_all_ops",
+              "time": "270000",
+              "cycle": 27,
+              "expected": "0xfbf070d4",
+              "actual": "0xbf070d4"
+            },
+            {
+              "signal": "y",
+              "kind": "equal",
+              "test": "random_all_ops",
+              "time": "600000",
+              "cycle": 60,
+              "expected": "0xfffb82e7",
+              "actual": "0xb82e7"
+            },
+            {
+              "signal": "y",
+              "kind": "equal",
+              "test": "random_all_ops",
+              "time": "800000",
+              "cycle": 80,
+              "expected": "0xfffffff9",
+              "actual": "0x9"
+            },
+            {
+              "signal": "y",
+              "kind": "equal",
+              "test": "random_all_ops",
+              "time": "1210000",
+              "cycle": 121,
+              "expected": "0xfffffb48",
+              "actual": "0xb48"
+            },
+            {
+              "signal": "y",
+              "kind": "equal",
+              "test": "random_all_ops",
+              "time": "2860000",
+              "cycle": 286,
+              "expected": "0xe9023db9",
+              "actual": "0x29023db9"
+            },
+            {
+              "signal": "y",
+              "kind": "equal",
+              "test": "random_all_ops",
+              "time": "2890000",
+              "cycle": 289,
+              "expected": "0xff9b8b18",
+              "actual": "0x9b8b18"
+            },
+            {
+              "signal": "y",
+              "kind": "equal",
+              "test": "random_all_ops",
+              "time": "3500000",
+              "cycle": 350,
+              "expected": "0xccf66135",
+              "actual": "0x4cf66135"
+            }
+          ],
+          "coverage": {
+            "op_add": 378,
+            "op_sub": 252,
+            "op_sll": 435,
+            "op_srl": 483,
+            "sra_negative": 253,
+            "slt_true": 210,
+            "sltu_true": 177,
+            "zero_flag": 660,
+            "illegal_op": 100
+          },
+          "check_counts": {
+            "equal:y": {
+              "checks": 3915,
+              "errors": 253
+            },
+            "equal:zero": {
+              "checks": 3915,
+              "errors": 0
+            }
+          },
+          "messages": [],
+          "signatures": [
+            {
+              "id": "0cc56b0b",
+              "category": "mismatch",
+              "key": "equal:y",
+              "count": 253,
+              "tests": [
+                "directed_corners",
+                "random_all_ops"
+              ],
+              "first": {
+                "signal": "y",
+                "kind": "equal",
+                "test": "directed_corners",
+                "time": "90000",
+                "cycle": 9,
+                "expected": "0xffffffff",
+                "actual": "0x1"
+              }
+            }
+          ],
+          "failed_stage": null,
+          "coverage_holes": []
+        }
+      ]
+    }
+  ],
+  "implementation": [
+    {
+      "name": "uart_tx @ 250 MHz",
+      "part": "xc7a100tcsg324-1",
+      "expect_timing": "met",
+      "ok": true,
+      "timing": {
+        "wns_ns": 0.815,
+        "tns_ns": 0.0,
+        "tns_failing_endpoints": 0,
+        "tns_total_endpoints": 35,
+        "whs_ns": 0.205,
+        "ths_ns": 0.0,
+        "ths_failing_endpoints": 0,
+        "wpws_ns": 1.5,
+        "clocks": [
+          {
+            "name": "clk",
+            "period_ns": 4.0,
+            "freq_mhz": 250.0
+          }
+        ],
+        "worst_setup_path": {
+          "slack_ns": 0.815,
+          "status": "MET",
+          "source": "FSM_sequential_state_reg[0]/C",
+          "destination": "clk_cnt_reg[7]/D",
+          "path_group": "clk",
+          "requirement_ns": 4.0,
+          "data_path_delay_ns": 3.132,
+          "logic_delay_ns": 1.06,
+          "route_delay_ns": 2.072,
+          "logic_levels": 3,
+          "logic_levels_detail": "LUT2=1 LUT4=1 LUT6=1"
+        },
+        "constraints_met": true,
+        "setup_met": true,
+        "hold_met": true,
+        "fmax_mhz": 314.0
+      },
+      "power": {
+        "total_w": 0.085,
+        "dynamic_w": 0.001,
+        "static_w": 0.084,
+        "junction_temp_c": 25.4,
+        "confidence": "Medium",
+        "components": {
+          "Clocks": "<0.001",
+          "Slice Logic": "<0.001",
+          "LUT as Logic": "<0.001",
+          "Register": "<0.001",
+          "Others": "0.000",
+          "Signals": "<0.001",
+          "Static Power": "0.084",
+          "Total": "0.085"
+        }
+      },
+      "utilization": {
+        "resources": {
+          "Slice LUTs": {
+            "used": 23,
+            "available": 63400,
+            "util_pct": 0.04
+          },
+          "LUT as Logic": {
+            "used": 23,
+            "available": 63400,
+            "util_pct": 0.04
+          },
+          "LUT as Memory": {
+            "used": 0,
+            "available": 19000,
+            "util_pct": 0.0
+          },
+          "Slice Registers": {
+            "used": 25,
+            "available": 126800,
+            "util_pct": 0.02
+          },
+          "F7 Muxes": {
+            "used": 0,
+            "available": 31700,
+            "util_pct": 0.0
+          },
+          "F8 Muxes": {
+            "used": 0,
+            "available": 15850,
+            "util_pct": 0.0
+          },
+          "Block RAM Tile": {
+            "used": 0,
+            "available": 135,
+            "util_pct": 0.0
+          },
+          "DSPs": {
+            "used": 0,
+            "available": 240,
+            "util_pct": 0.0
+          },
+          "Bonded IOB": {
+            "used": 0,
+            "available": 210,
+            "util_pct": 0.0
+          },
+          "BUFGCTRL": {
+            "used": 0,
+            "available": 32,
+            "util_pct": 0.0
+          }
+        }
+      }
+    },
+    {
+      "name": "sync_fifo 32x64 @ 625 MHz",
+      "part": "xc7a100tcsg324-1",
+      "expect_timing": "violated",
+      "ok": true,
+      "timing": {
+        "wns_ns": -2.539,
+        "tns_ns": -4431.61,
+        "tns_failing_endpoints": 2165,
+        "tns_total_endpoints": 2172,
+        "whs_ns": 0.255,
+        "ths_ns": 0.0,
+        "ths_failing_endpoints": 0,
+        "wpws_ns": 0.3,
+        "clocks": [
+          {
+            "name": "clk",
+            "period_ns": 1.6,
+            "freq_mhz": 625.0
+          }
+        ],
+        "worst_setup_path": {
+          "slack_ns": -2.539,
+          "status": "VIOLATED",
+          "source": "count_reg[2]/C",
+          "destination": "mem_reg[5][15]/CE",
+          "path_group": "clk",
+          "requirement_ns": 1.6,
+          "data_path_delay_ns": 3.85,
+          "logic_delay_ns": 0.89,
+          "route_delay_ns": 2.96,
+          "logic_levels": 3,
+          "logic_levels_detail": "LUT5=1 LUT6=2"
+        },
+        "constraints_met": false,
+        "setup_met": false,
+        "hold_met": true,
+        "fmax_mhz": 241.6
+      },
+      "power": {
+        "total_w": 0.163,
+        "dynamic_w": 0.078,
+        "static_w": 0.084,
+        "junction_temp_c": 25.7,
+        "confidence": "Medium",
+        "components": {
+          "Clocks": "0.029",
+          "Slice Logic": "0.021",
+          "LUT as Logic": "0.018",
+          "F7/F8 Muxes": "0.002",
+          "Register": "<0.001",
+          "CARRY4": "<0.001",
+          "Others": "0.000",
+          "Signals": "0.029",
+          "Static Power": "0.084",
+          "Total": "0.163"
+        }
+      },
+      "utilization": {
+        "resources": {
+          "Slice LUTs": {
+            "used": 650,
+            "available": 63400,
+            "util_pct": 1.03
+          },
+          "LUT as Logic": {
+            "used": 650,
+            "available": 63400,
+            "util_pct": 1.03
+          },
+          "LUT as Memory": {
+            "used": 0,
+            "available": 19000,
+            "util_pct": 0.0
+          },
+          "Slice Registers": {
+            "used": 2110,
+            "available": 126800,
+            "util_pct": 1.66
+          },
+          "F7 Muxes": {
+            "used": 256,
+            "available": 31700,
+            "util_pct": 0.81
+          },
+          "F8 Muxes": {
+            "used": 128,
+            "available": 15850,
+            "util_pct": 0.81
+          },
+          "Block RAM Tile": {
+            "used": 0,
+            "available": 135,
+            "util_pct": 0.0
+          },
+          "DSPs": {
+            "used": 0,
+            "available": 240,
+            "util_pct": 0.0
+          },
+          "Bonded IOB": {
+            "used": 0,
+            "available": 210,
+            "util_pct": 0.0
+          },
+          "BUFGCTRL": {
+            "used": 0,
+            "available": 32,
+            "util_pct": 0.0
+          }
+        }
+      }
+    }
+  ]
+}

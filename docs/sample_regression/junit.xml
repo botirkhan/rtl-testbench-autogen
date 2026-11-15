@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="rtlverify" tests="14" failures="0" errors="0" time="71.44">
+  <testcase classname="sim.alu" name="alu.seed1" time="5.60" />
+  <testcase classname="sim.alu" name="alu.seed7" time="5.62" />
+  <testcase classname="sim.alu" name="alu.seed42" time="6.03" />
+  <testcase classname="sim.sync_fifo" name="sync_fifo.seed1" time="5.91" />
+  <testcase classname="sim.sync_fifo" name="sync_fifo.seed7" time="5.80" />
+  <testcase classname="sim.sync_fifo" name="sync_fifo.seed42" time="6.13" />
+  <testcase classname="sim.uart_tx" name="uart_tx.seed1" time="6.22" />
+  <testcase classname="sim.uart_tx" name="uart_tx.seed7" time="6.32" />
+  <testcase classname="sim.uart_tx" name="uart_tx.seed42" time="5.71" />
+  <testcase classname="sim.uart_tx_smoke" name="uart_tx_smoke.seed1" time="6.59" />
+  <testcase classname="sim.sync_fifo_full_off_by_one" name="sync_fifo_full_off_by_one.seed1" time="5.72" />
+  <testcase classname="sim.alu_sra_logical" name="alu_sra_logical.seed1" time="5.71" />
+  <testcase classname="impl" name="uart_tx @ 250 MHz" time="0" />
+  <testcase classname="impl" name="sync_fifo 32x64 @ 625 MHz" time="0" />
+</testsuite>

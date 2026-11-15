@@ -1,0 +1,166 @@
+{
+  "module": "uart_tx",
+  "description": "Interface-derived smoke bench: no reference model; every output is checked for X/Z after reset under directed and random stimulus.",
+  "parameters": [],
+  "clock": {
+    "name": "clk",
+    "period_ns": 10.0
+  },
+  "reset": {
+    "name": "rst",
+    "active_low": false,
+    "cycles": 4
+  },
+  "model": {
+    "state": "",
+    "reset": "",
+    "outputs": "",
+    "clock": ""
+  },
+  "checks": [
+    {
+      "signal": "tx",
+      "kind": "known",
+      "when": "1"
+    },
+    {
+      "signal": "busy",
+      "kind": "known",
+      "when": "1"
+    },
+    {
+      "signal": "done",
+      "kind": "known",
+      "when": "1"
+    }
+  ],
+  "tests": [
+    {
+      "name": "all_zero",
+      "description": "Every data input held at 0",
+      "steps": [
+        {
+          "drive": [
+            {
+              "signal": "tx_start",
+              "value": "'0"
+            },
+            {
+              "signal": "tx_data",
+              "value": "'0"
+            }
+          ],
+          "repeat": 8,
+          "comment": ""
+        }
+      ]
+    },
+    {
+      "name": "all_ones",
+      "description": "Every data input held at all ones",
+      "steps": [
+        {
+          "drive": [
+            {
+              "signal": "tx_start",
+              "value": "'1"
+            },
+            {
+              "signal": "tx_data",
+              "value": "'1"
+            }
+          ],
+          "repeat": 8,
+          "comment": ""
+        }
+      ]
+    },
+    {
+      "name": "random",
+      "description": "Uniform random data on every input",
+      "steps": [
+        {
+          "drive": [
+            {
+              "signal": "tx_start",
+              "value": "$urandom"
+            },
+            {
+              "signal": "tx_data",
+              "value": "$urandom"
+            }
+          ],
+          "repeat": 2000,
+          "comment": ""
+        }
+      ]
+    },
+    {
+      "name": "reset_mid_run",
+      "description": "Reset pulse, then recovery with the last random inputs held",
+      "steps": [
+        {
+          "drive": [
+            {
+              "signal": "rst",
+              "value": "1'b1"
+            }
+          ],
+          "repeat": 2,
+          "comment": ""
+        },
+        {
+          "drive": [
+            {
+              "signal": "rst",
+              "value": "1'b0"
+            }
+          ],
+          "repeat": 50,
+          "comment": ""
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "name": "tx_high",
+      "expr": "tx"
+    },
+    {
+      "name": "tx_low",
+      "expr": "!tx"
+    },
+    {
+      "name": "busy_high",
+      "expr": "busy"
+    },
+    {
+      "name": "busy_low",
+      "expr": "!busy"
+    },
+    {
+      "name": "done_high",
+      "expr": "done"
+    },
+    {
+      "name": "done_low",
+      "expr": "!done"
+    }
+  ],
+  "plan": [
+    {
+      "id": "SMOKE-1",
+      "feature": "Outputs are never X/Z after reset",
+      "tests": [
+        "all_zero",
+        "all_ones",
+        "random",
+        "reset_mid_run"
+      ]
+    }
+  ],
+  "timeout_cycles": 5136,
+  "generator": "offline",
+  "version": 1
+}
